@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "molscout-reconcile-eval"
+version = "0.1.0"
+description = "Reconcile structure reads and table rows into one record per molecule, and score them against a ground truth."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Shivansh Singh" }]
+dependencies = [
+    "rdkit==2026.3.2",  # MolScout's pin, so InChIKeys match the rest of the pipeline
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+molscout-reconcile = "reconcile_eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["reconcile_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
