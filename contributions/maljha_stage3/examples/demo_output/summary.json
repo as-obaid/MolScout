@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "regions": 1,
+  "models": {
+    "fixture_molscribe": {
+      "valid_count": 1
+    },
+    "fixture_decimer": {
+      "valid_count": 1
+    }
+  },
+  "review_required_count": 0,
+  "reference_scoring_note": "Exact match and Tanimoto calculated only when input includes reference_smiles; validity is not accuracy."
+}

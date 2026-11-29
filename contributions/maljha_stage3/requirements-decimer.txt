@@ -1,0 +1,2 @@
+-r requirements.txt
+decimer==2.8.1
