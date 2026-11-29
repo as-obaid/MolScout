@@ -1,0 +1,10 @@
+paper_id,smiles,label
+paper_a,CC(=O)Oc1ccccc1C(=O)O,aspirin
+paper_a,Cn1c(=O)c2c(ncn2C)n(C)c1=O,caffeine
+paper_a,CC(=O)Nc1ccc(O)cc1,paracetamol
+paper_a,CC(C)Cc1ccc(cc1)[C@H](C)C(=O)O,(S)-ibuprofen
+paper_a,COc1ccc2cc(ccc2c1)[C@H](C)C(=O)O,(S)-naproxen
+paper_a,CN(C)C(=N)N=C(N)N,metformin
+paper_b,CC(=O)Nc1ccc(O)cc1,2a
+paper_b,CCOc1ccc(NC(C)=O)cc1,2b
+paper_b,CC(=O)Nc1ccc(Cl)cc1,2c

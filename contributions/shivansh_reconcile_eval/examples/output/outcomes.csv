@@ -1,0 +1,10 @@
+paper_id,truth_line,label,outcome,molecule_id
+paper_a,2,aspirin,found,paper_a:BSYNRYMUTXBXSQ-UHFFFAOYSA-N
+paper_a,3,caffeine,found,paper_a:RYYVLZVUVIJVGH-UHFFFAOYSA-N
+paper_a,4,paracetamol,read_but_abstained,paper_a:region:p1-r3
+paper_a,5,(S)-ibuprofen,in_review,paper_a:HEFNNWSXXWATRW-UHFFFAOYSA-N
+paper_a,6,(S)-naproxen,stereo_differs,paper_a:CMWTZPSULFXXJA-SECBINFHSA-N
+paper_a,7,metformin,never_produced,
+paper_b,8,2a,found,paper_b:RZVAJINKPMORJF-UHFFFAOYSA-N
+paper_b,9,2b,in_review,paper_b:CPJSUEIXXCENMM-UHFFFAOYSA-N
+paper_b,10,2c,never_produced,
