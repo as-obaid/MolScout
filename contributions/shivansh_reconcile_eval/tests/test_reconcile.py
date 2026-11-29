@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import csv
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -229,6 +231,13 @@ def test_saved_example_outputs_are_current(tmp_path):
     cli.main(_example_args(tmp_path))
     for name in ("molecules.jsonl", "molecules.csv", "scorecard.csv", "scorecard.md", "outcomes.csv"):
         assert (tmp_path / name).read_text() == (EXAMPLES / "output" / name).read_text(), name
+
+
+def test_make_example_rewrites_the_inputs_exactly(tmp_path):
+    script = EXAMPLES / "make_example.py"
+    subprocess.run([sys.executable, str(script), "--out", str(tmp_path)], check=True, capture_output=True)
+    for name in ("reads.jsonl", "tables.jsonl", "ground_truth.csv"):
+        assert (tmp_path / name).read_bytes() == (EXAMPLES / name).read_bytes(), name
 
 
 def test_a_bad_input_stops_with_status_2(tmp_path):

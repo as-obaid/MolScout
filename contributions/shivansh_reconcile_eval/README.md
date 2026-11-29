@@ -312,9 +312,11 @@ its drawing style and are not independent. Both functions are adapted from MolCe
 
 The example in [`examples/`](examples) is hand-written. It uses well-known public drugs, so that each
 rule fires and each result can be checked by eye. It has two papers. `paper_a` has seven drawings.
-`paper_b` has two drawings and a three-row R-group table of 4-substituted acetanilides. The reads were
-chosen by hand; their derived fields (`canonical_smiles`, `warnings`, `comparison`) were filled the
-way the recognition module fills them.
+`paper_b` has two drawings and a three-row R-group table of 4-substituted acetanilides. The reads and
+table rows were chosen by hand. [`examples/make_example.py`](examples/make_example.py) holds those
+choices and writes the three input files from them. It fills the derived fields (`canonical_smiles`,
+`warnings`, `comparison`, `review_reasons`) with the same logic as the recognition module, and
+`python examples/make_example.py` rewrites the committed files exactly.
 
 | Input | What the readers or the table gave | Result |
 |:--|:--|:--|
@@ -374,21 +376,22 @@ caffeine are right, naproxen has the wrong stereo, and benzoic acid is a reagent
 is 3 of 4, because naproxen's skeleton is right. With two papers, the bootstrap intervals in
 `scorecard.md` are wide or collapse to a point, as they should.
 
-[`tests/test_reconcile.py`](tests/test_reconcile.py) holds 20 tests. They cover each rule, ties, the
+[`tests/test_reconcile.py`](tests/test_reconcile.py) holds 21 tests. They cover each rule, ties, the
 merge, both ways of finding a label, every outcome, the example's scorecard numbers, the interval
-functions, and a bad input. They also check that the saved outputs match a fresh run, and that the
-reference SMILES planted in the example's reads never reach an output file. The run, saved in
+functions, and a bad input. They also check that the saved outputs match a fresh run, that
+`make_example.py` rewrites the inputs exactly, and that the reference SMILES planted in the example's
+reads never reach an output file. The run, saved in
 [`examples/test_results.txt`](examples/test_results.txt):
 
 ```text
-tests/test_reconcile.py::test_two_readers_with_the_same_inchikey_are_accepted PASSED [  5%]
-tests/test_reconcile.py::test_readers_that_share_only_the_skeleton_go_to_review_without_stereo PASSED [ 10%]
-tests/test_reconcile.py::test_one_valid_read_abstains_and_keeps_the_candidates PASSED [ 15%]
+tests/test_reconcile.py::test_two_readers_with_the_same_inchikey_are_accepted PASSED [  4%]
+tests/test_reconcile.py::test_readers_that_share_only_the_skeleton_go_to_review_without_stereo PASSED [  9%]
+tests/test_reconcile.py::test_one_valid_read_abstains_and_keeps_the_candidates PASSED [ 14%]
 ...
-tests/test_reconcile.py::test_saved_example_outputs_are_current PASSED   [ 95%]
+tests/test_reconcile.py::test_make_example_rewrites_the_inputs_exactly PASSED [ 95%]
 tests/test_reconcile.py::test_a_bad_input_stops_with_status_2 PASSED     [100%]
 
-============================== 20 passed in 0.22s ==============================
+============================== 21 passed in 0.47s ==============================
 ```
 
 ## Code map
@@ -401,8 +404,8 @@ contributions/shivansh_reconcile_eval/
     rules.py       the rules, label linking, the conflict check, the merge, molecule IDs
     evaluate.py    per-paper and pooled scores, Wilson and bootstrap intervals, outcomes, scorecard.md
     cli.py         the molscout-reconcile command
-  tests/test_reconcile.py    20 tests on the rules, the scorecard and the command
-  examples/                  the hand-written inputs, the saved outputs and the test run
+  tests/test_reconcile.py    21 tests on the rules, the scorecard, the command and the example
+  examples/                  make_example.py and the inputs it writes, the saved outputs, the test run
   docs/figures/              the diagram above, light and dark
   pyproject.toml             package, RDKit pin, command entry point, pytest settings
 ```
