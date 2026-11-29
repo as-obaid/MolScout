@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "molscout-recognition-validation"
+version = "0.1.0"
+description = "AAI6630 MolScout PDF-to-SMILES crop recognition, RDKit validation, and model comparison module"
+requires-python = ">=3.10"
+dependencies = ["rdkit>=2024.3,<2027", "Pillow>=10,<13"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.scripts]
+molscout-recognize = "recognition_validation.cli:main"
+molscout-adapt-crops = "recognition_validation.manifest:main"
+
+[tool.setuptools.packages.find]
+include = ["recognition_validation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

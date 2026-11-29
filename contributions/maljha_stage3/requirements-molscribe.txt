@@ -1,0 +1,3 @@
+-r requirements.txt
+# Install PyTorch for the selected CPU/GPU runtime and MolScribe separately.
+# MolScribe source: https://github.com/thomas0809/MolScribe
