@@ -140,7 +140,16 @@ benchmarks/results/    committed predictions, scores and run metadata
 data/manifests/        dataset manifests, checksums and frozen splits
 scripts/               data download, configs, charts, W&B upload
 docs/                  pipeline, benchmarks, results, reproduction
+contributions/         co-authors' modules: recognition and validation, reconciliation and evaluation
 ```
+
+## Authors
+
+| Author | Contribution |
+|:--|:--|
+| Muhammad Obaidullah | The pipeline, the benchmark harness, the scored runs and the documentation |
+| Maljha Fatima Syeda | Recognition and validation module: reader wrappers, RDKit canonicalization, reader agreement and review flags ([contributions/maljha_stage3](contributions/maljha_stage3)) |
+| Shivansh Singh | Reconciliation and evaluation module: one record per molecule and a per-paper scorecard ([contributions/shivansh_reconcile_eval](contributions/shivansh_reconcile_eval)) |
 
 ## Licence
 
@@ -175,7 +184,7 @@ If you use MolScout, cite it with the metadata in [CITATION.cff](CITATION.cff):
 
 ```bibtex
 @software{obaidullah2026molscout,
-  author  = {Obaidullah, Muhammad},
+  author  = {Obaidullah, Muhammad and Syeda, Maljha Fatima and Singh, Shivansh},
   title   = {MolScout: Molecules from Chemistry Papers as Canonical SMILES},
   year    = {2026},
   version = {0.1.0},

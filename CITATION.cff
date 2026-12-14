@@ -9,6 +9,10 @@ abstract: >-
 authors:
   - family-names: Obaidullah
     given-names: Muhammad
+  - family-names: Syeda
+    given-names: Maljha Fatima
+  - family-names: Singh
+    given-names: Shivansh
 version: 0.1.0
 license: MIT
 repository-code: "https://github.com/as-obaid/MolScout"

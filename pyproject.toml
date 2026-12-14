@@ -8,7 +8,11 @@ version = "0.1.0"
 description = "Detect chemical structure drawings in scientific PDFs and convert them to canonical SMILES."
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{ name = "Muhammad Obaidullah" }]
+authors = [
+    { name = "Muhammad Obaidullah" },
+    { name = "Maljha Fatima Syeda" },
+    { name = "Shivansh Singh" },
+]
 dependencies = [
     "rdkit==2026.3.2",
     "numpy>=1.26",
