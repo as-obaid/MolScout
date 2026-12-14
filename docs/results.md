@@ -37,9 +37,14 @@ recall.
 
 From the development to the held-out papers, MolScout's precision falls from 98.2 to 65.2 on
 Internal and from 74.1 to 67.2 on BioVista. Its BioVista recall holds (53.8, then 52.4), while
-BioMiner's rises from 56.2 to 59.7. On 3 of the 125 held-out BioVista papers MolScout writes no
-molecule, missing 13: DECIMER finds no structure drawing in two of them, and in the third the link
-stage drops all five records.
+BioMiner's rises from 56.2 to 59.7.
+
+On 12 of the 125 held-out BioVista papers MolScout exports no molecule, missing 30. Three of these
+papers fail: DECIMER finds no structure drawing in two, and in the third the link stage drops all
+five records. In seven, every record is abstained, and in two the classifier marks every crop as not
+a structure. On 12 more papers MolScout exports 40 molecules, none of them in the key, and misses all
+64 of their key molecules. BioMiner finds 9 of these 94 molecules, and it has no correct molecule on
+21 held-out papers.
 
 ## Development papers
 
